@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "title": "AI Viva — Entraîne-toi à l'oral avec un examinateur IA",
+    "description": "Entraîne-toi aux examens oraux et aux soutenances avec un examinateur IA, basé sur ton propre cours."
+  },
+  "nav": {
+    "brand": "AI Viva",
+    "home": "Accueil",
+    "history": "Historique",
+    "privacy": "Confidentialité",
+    "language": "Langue"
+  },
+  "home": {
+    "tagline": "Entraîne-toi à l'oral avec un examinateur IA.",
+    "subtitle": "Dépose ton cours, passe l'oral à la voix, et reçois un retour précis avec les pages exactes à réviser.",
+    "how": {
+      "title": "Comment ça marche",
+      "step1Title": "1. Ajoute ton support",
+      "step1Body": "Dépose un PDF, colle du texte, ou choisis un cours exemple.",
+      "step2Title": "2. Passe l'oral",
+      "step2Body": "L'examinateur pose des questions à la voix et relance quand une réponse est incomplète.",
+      "step3Title": "3. Reçois ton rapport",
+      "step3Body": "Vois les concepts maîtrisés et faibles, avec les pages exactes à réviser."
+    },
+    "wip": "Installation en cours — l'expérience complète arrive aux prochaines phases."
+  },
+  "mode": {
+    "ticket": "Examen oral (ticket)",
+    "defense": "Soutenance (PFE / mémoire)",
+    "drill": "Entraînement rapide"
+  },
+  "persona": {
+    "strict": "Exigeant",
+    "friendly": "Bienveillant",
+    "technical": "Technique"
+  },
+  "action": {
+    "start": "Commencer l'examen",
+    "sample": "Essayer un cours exemple",
+    "dontKnow": "Je ne sais pas",
+    "send": "Envoyer ma réponse",
+    "retryWeak": "Réviser mes points faibles"
+  },
+  "status": {
+    "listening": "Je t'écoute…",
+    "thinking": "L'examinateur réfléchit…"
+  },
+  "level": {
+    "strong": "Maîtrisé",
+    "medium": "Partiel",
+    "weak": "Faible"
+  },
+  "auth": {
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "email": "E-mail",
+    "sendLink": "Recevoir un lien magique",
+    "checkEmail": "Vérifie ta boîte mail pour le lien de connexion.",
+    "title": "Connecte-toi pour synchroniser tes sessions",
+    "subtitle": "Optionnel. AI Viva fonctionne sans compte — connecte-toi seulement pour sauvegarder ton historique sur tous tes appareils.",
+    "error": "Impossible d'envoyer le lien. Réessaie."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "title": "AI Viva — Rehearse your oral exam with an AI examiner",
+    "description": "Rehearse oral exams and thesis defenses with an AI examiner, grounded in your own course material."
+  },
+  "nav": {
+    "brand": "AI Viva",
+    "home": "Home",
+    "history": "History",
+    "privacy": "Privacy",
+    "language": "Language"
+  },
+  "home": {
+    "tagline": "Rehearse your oral exam with an AI examiner.",
+    "subtitle": "Upload your course, get examined by voice, and receive precise feedback with the exact pages to review.",
+    "how": {
+      "title": "How it works",
+      "step1Title": "1. Add your material",
+      "step1Body": "Upload a PDF, paste text, or pick a sample course.",
+      "step2Title": "2. Get examined",
+      "step2Body": "The examiner asks questions by voice and follows up when an answer is incomplete.",
+      "step3Title": "3. Get your report",
+      "step3Body": "See mastered and weak concepts, with the exact pages to review."
+    },
+    "wip": "Setup in progress — the full experience arrives in the next phases."
+  },
+  "mode": {
+    "ticket": "Oral exam (ticket)",
+    "defense": "Thesis defense",
+    "drill": "Quick drill"
+  },
+  "persona": {
+    "strict": "Strict",
+    "friendly": "Friendly",
+    "technical": "Technical"
+  },
+  "action": {
+    "start": "Start the exam",
+    "sample": "Try a sample course",
+    "dontKnow": "I don't know",
+    "send": "Send my answer",
+    "retryWeak": "Practice my weak points"
+  },
+  "status": {
+    "listening": "Listening…",
+    "thinking": "The examiner is thinking…"
+  },
+  "level": {
+    "strong": "Mastered",
+    "medium": "Partial",
+    "weak": "Weak"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "email": "Email",
+    "sendLink": "Send me a magic link",
+    "checkEmail": "Check your email for the sign-in link.",
+    "title": "Sign in to sync your sessions",
+    "subtitle": "Optional. AI Viva works without an account — sign in only to save your history across your devices.",
+    "error": "Could not send the link. Please try again."
+  }
+}
