@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Languages } from "lucide-react";
 import { usePathname, useRouter } from "@/i18n/navigation";
+import { LANG_LABEL } from "@/lib/config";
 import { routing, type Locale } from "@/i18n/routing";
 import {
   Select,
@@ -11,13 +12,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-
-// Each locale shown in its own language, so a user can always recognise it.
-const LABELS: Record<string, string> = {
-  ar: "العربية",
-  fr: "Français",
-  en: "English",
-};
 
 export function LanguageSwitcher() {
   const t = useTranslations("nav");
@@ -33,7 +27,7 @@ export function LanguageSwitcher() {
   }
 
   return (
-    <Select value={locale} onValueChange={onChange}>
+    <Select items={LANG_LABEL} value={locale} onValueChange={onChange}>
       <SelectTrigger
         size="sm"
         aria-label={t("language")}
@@ -45,7 +39,7 @@ export function LanguageSwitcher() {
       <SelectContent>
         {routing.locales.map((loc) => (
           <SelectItem key={loc} value={loc}>
-            {LABELS[loc]}
+            {LANG_LABEL[loc]}
           </SelectItem>
         ))}
       </SelectContent>

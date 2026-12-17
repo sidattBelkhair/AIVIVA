@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { GraduationCap, Mic, FileText } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ResumeLink } from "@/components/ResumeLink";
+import { SetupPanel } from "@/components/SetupPanel";
 import {
   Card,
   CardContent,
@@ -17,7 +18,6 @@ export default async function HomePage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("home");
-  const tAction = await getTranslations("action");
 
   const steps = [
     { icon: FileText, title: t("how.step1Title"), body: t("how.step1Body") },
@@ -30,7 +30,7 @@ export default async function HomePage({
   ];
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:py-16">
+    <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
       {/* Hero */}
       <section className="text-center">
         <h1 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
@@ -42,15 +42,10 @@ export default async function HomePage({
         >
           {t("subtitle")}
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Button size="lg" disabled>
-            {tAction("start")}
-          </Button>
-          <Button size="lg" variant="outline" disabled>
-            {tAction("sample")}
-          </Button>
+        <div className="mt-8">
+          <ResumeLink />
+          <SetupPanel />
         </div>
-        <p className="mt-4 text-sm text-muted-foreground">{t("wip")}</p>
       </section>
 
       {/* How it works */}

@@ -8,7 +8,8 @@
     "home": "Home",
     "history": "History",
     "privacy": "Privacy",
-    "language": "Language"
+    "language": "Language",
+    "backHome": "Back to home"
   },
   "home": {
     "tagline": "Rehearse your oral exam with an AI examiner.",
@@ -21,8 +22,7 @@
       "step2Body": "The examiner asks questions by voice and follows up when an answer is incomplete.",
       "step3Title": "3. Get your report",
       "step3Body": "See mastered and weak concepts, with the exact pages to review."
-    },
-    "wip": "Setup in progress — the full experience arrives in the next phases."
+    }
   },
   "mode": {
     "ticket": "Oral exam (ticket)",
@@ -59,5 +59,150 @@
     "title": "Sign in to sync your sessions",
     "subtitle": "Optional. AI Viva works without an account — sign in only to save your history across your devices.",
     "error": "Could not send the link. Please try again."
+  },
+  "material": {
+    "title": "1. Choose your material",
+    "tabSample": "Sample",
+    "tabPdf": "PDF",
+    "tabText": "Text",
+    "sampleHint": "Three short original courses, ready to use.",
+    "pdfLabel": "Choose a PDF file",
+    "pdfHint": "The file is read in your browser and never uploaded. Only text excerpts are sent to the AI.",
+    "reading": "Reading the PDF…",
+    "pdfError": "This PDF could not be read. Try another file or paste the text.",
+    "textLabel": "Paste your course or thesis text",
+    "textHint": "Long texts are cut into numbered pages. You can add your own markers: [p.1], [p.2]…",
+    "textName": "Pasted text",
+    "preview": "Preview",
+    "pageCount": "Pages: {count}",
+    "from": "From page",
+    "to": "To page",
+    "emptyPage": "(no text)",
+    "warnNoText": "No text found: this PDF is probably a scan. Paste the text instead.",
+    "warnGarbled": "The text looks garbled. Check the preview; if it is unreadable, paste the text instead.",
+    "warnTooLong": "The material is too long. Only pages {from} to {to} are used.",
+    "warnEmptyRange": "There is no text in this page range."
+  },
+  "settings": {
+    "title": "2. Set up your exam",
+    "mode": "Type of exam",
+    "examLang": "Exam language",
+    "feedbackLang": "Feedback language",
+    "persona": "Examiner",
+    "difficulty": "Difficulty",
+    "questionCount": "Main questions",
+    "prep": "Preparation time",
+    "prepOff": "Off",
+    "prepMinutes": "{count} min",
+    "more": "More options"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "normal": "Normal",
+    "hard": "Hard"
+  },
+  "ticket": {
+    "preparing": "The examiner is reading your material and preparing your ticket…",
+    "title": "Your exam ticket",
+    "intro": "Read the questions, prepare your ideas, then answer out loud without looking at your notes.",
+    "concepts": "Topics covered",
+    "timeLeft": "Preparation time left",
+    "timeUp": "Time is up. The examiner is ready for you.",
+    "ready": "I'm ready"
+  },
+  "exam": {
+    "question": "Question {current}/{total}",
+    "followUps": "Follow-ups: {used}/{max}",
+    "examiner": "Examiner",
+    "speaking": "Speaking…",
+    "replay": "Listen again",
+    "mute": "Mute the examiner",
+    "unmute": "Unmute the examiner",
+    "noVoice": "Your device has no voice for this language, so the examiner is shown as text only.",
+    "yourAnswer": "Your answer",
+    "placeholder": "Tap the microphone and speak, or type here…",
+    "micStart": "Answer by voice",
+    "micStop": "Stop recording",
+    "micHint": "Speak clearly; you can edit the text before sending.",
+    "micHintArabic": "Modern Standard Arabic and French terms are recognized best.",
+    "micUnsupported": "Voice input does not work in this browser (try Chrome). You can type your answer.",
+    "micDenied": "The microphone is blocked. Allow it in your browser settings, or type your answer.",
+    "micFailed": "The microphone stopped working. Try again or type your answer.",
+    "transcript": "Conversation so far",
+    "you": "You",
+    "reporting": "The exam is over. Writing your report…",
+    "none": "No exam in progress",
+    "noneBody": "Choose a course on the home page to start a new exam.",
+    "resume": "Resume the exam in progress"
+  },
+  "examiner": {
+    "moveOn": "Thank you. Let's move on."
+  },
+  "report": {
+    "title": "Your exam report",
+    "score": "Overall score",
+    "scoreHigh": "You are close to ready. Polish the details below.",
+    "scoreMid": "A good base. Work on the partial and weak concepts.",
+    "scoreLow": "Now you know exactly where to start. Review, then try again.",
+    "concepts": "Concept mastery",
+    "questions": "Question by question",
+    "covered": "What you covered",
+    "missing": "What was missing",
+    "answers": "Your answers",
+    "mistakes": "Mistakes and corrections",
+    "youSaid": "You said",
+    "correction": "Correction",
+    "strengths": "Strengths",
+    "improvements": "To improve",
+    "reviewPlan": "Review plan",
+    "readPages": "Read these pages",
+    "pages": "p. {pages}",
+    "print": "Print / save as PDF",
+    "notFound": "This report is not on this device",
+    "notFoundBody": "It may have been deleted, or created in another browser.",
+    "aiNote": "Written by an AI: it can be wrong. Check important points in your course."
+  },
+  "history": {
+    "title": "Your exams",
+    "subtitle": "Your last 10 exams are kept in this browser.",
+    "empty": "No finished exam yet",
+    "emptyBody": "Your reports will appear here after your first exam."
+  },
+  "data": {
+    "delete": "Delete all my data",
+    "confirmTitle": "Delete everything?",
+    "confirmBody": "Your exams, reports and course text will be removed from this browser, and from your account if you are signed in. This cannot be undone.",
+    "cancel": "Cancel",
+    "deleted": "All your data was deleted.",
+    "cloudFailed": "Deleted from this browser, but not from your account. Please try again."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "AI Viva is built to know as little about you as possible.",
+    "accountTitle": "No account needed",
+    "accountBody": "Everything works without signing in. If you choose to sign in, your email and finished exams are stored in our database (Supabase) to sync your devices, and only you can read them.",
+    "pdfTitle": "Your PDF stays on your device",
+    "pdfBody": "It is read inside your browser. Text excerpts and your answers are sent to our AI provider to create questions and feedback. Do not include private information in them.",
+    "voiceTitle": "We never store audio",
+    "voiceBody": "Speech is turned into text by your browser. Some browsers, such as Chrome, send the audio to their own service (Google) to do this. If you prefer, type your answers.",
+    "trackingTitle": "No tracking",
+    "trackingBody": "No analytics and no ads. The only cookies remember your language and, if you sign in, your session.",
+    "dataTitle": "You are in control",
+    "dataBody": "Your exams are saved in this browser. You can delete them at any time."
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "retry": "Try again",
+    "network": "No connection to the server. Check your internet and try again.",
+    "rate_limited": "Too many requests. Please wait a while and try again.",
+    "provider_busy": "The AI service is busy. Wait a minute and try again.",
+    "provider_error": "The AI service did not answer. Please try again.",
+    "invalid_output": "The AI gave an unusable answer. Please try again.",
+    "not_configured": "The AI service is not configured on this server yet.",
+    "insufficient_material": "This material is too short or unreadable for an exam. Choose more pages or another text.",
+    "too_long": "The text is too long. Please shorten it.",
+    "invalid_request": "This request is not valid. Go back and check your choices.",
+    "storage": "Your browser refused to save the exam. Free some space or leave private mode.",
+    "unknown": "Unexpected error. Please try again."
   }
 }

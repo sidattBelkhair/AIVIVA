@@ -49,24 +49,24 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
+  --background: oklch(0.985 0.004 255);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: oklch(0.42 0.13 255);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: oklch(0.48 0.02 255);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: oklch(0.55 0.13 255);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -128,10 +128,27 @@
     @apply font-sans;
   }
 
-  /* Arabic uses its own font and a taller line-height for readability
-     (section 4 of CLAUDE.md: Arabic line-height >= 1.7). */
+  /* Both fonts are always available, because languages are often mixed. */
+  html {
+    --font-sans: var(--font-latin), var(--font-arabic), system-ui, sans-serif;
+  }
+  /* Arabic comes first on Arabic pages, with a taller line-height for
+     readability (section 4 of CLAUDE.md: Arabic line-height >= 1.7). */
+  html[lang="ar"] {
+    --font-sans: var(--font-arabic), var(--font-latin), system-ui, sans-serif;
+  }
   html[lang="ar"] body {
-    font-family: var(--font-arabic), var(--font-sans), system-ui, sans-serif;
     line-height: 1.75;
+  }
+}
+
+/* "Print / save as PDF" on the report: white page, nothing cut in half. */
+@media print {
+  body {
+    background: white;
+  }
+  [data-slot="card"],
+  li {
+    break-inside: avoid;
   }
 }

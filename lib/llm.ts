@@ -3,7 +3,11 @@ import { z } from "zod";
 
 // A typed error the API layer can translate for the UI.
 export class LLMError extends Error {
-  code: "not_configured" | "invalid_output" | "provider_error";
+  code: 
+    | "not_configured"
+    | "invalid_output"
+    | "provider_busy"
+    | "provider_error";
   constructor(code: LLMError["code"], message: string) {
     super(message);
     this.name = "LLMError";
@@ -19,7 +23,12 @@ function getClient(): OpenAI {
   if (!apiKey || !baseURL) {
     throw new LLMError("not_configured", "LLM_API_KEY or LLM_BASE_URL is missing");
   }
-  return new OpenAI({ apiKey, baseURL });
+  return new OpenAI({ apiKey, baseURL, timeout: 40_000, maxRetries: 1 });
+}
+
+/** Model for /api/turn: the fast one if set, otherwise the main one. */
+export function fastModel(): string | undefined {
+  return process.env.LLM_MODEL_FAST || process.env.LLM_MODEL;
 }
 
 // Pull the first {...} block out of a text answer, for providers that wrap
@@ -76,9 +85,13 @@ export async function askJSON<T>(
         messages,
       });
       content = res.choices[0]?.message?.content ?? "";
-    } catch {
-      // The provider may not support response_format. Retry without it once.
-      if (useResponseFormat) {
+    } catch (error) {
+      const status = error instanceof OpenAI.APIError ? error.status : undefined;
+      if (status === 429) {
+        throw new LLMError("provider_busy", "The provider quota is reached");
+      }
+      // 400/422: the provider may not support response_format. Retry without.
+      if (useResponseFormat && (status === 400 || status === 422)) {
         useResponseFormat = false;
         attempt--; // this does not count as a validation attempt
         continue;
@@ -89,6 +102,13 @@ export async function askJSON<T>(
     const raw = safeJsonParse(extractJsonBlock(content));
     const parsed = schema.safeParse(raw);
     if (parsed.success) return parsed.data;
+    if (attempt === 0) {
+      messages.push({
+        role: "user",
+        content:
+          "Your previous reply was not valid. Return only one JSON object with exactly the requested shape.",
+      });
+    }
   }
 
   throw new LLMError("invalid_output", "Model returned invalid JSON");

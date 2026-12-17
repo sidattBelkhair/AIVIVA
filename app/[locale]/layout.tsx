@@ -10,12 +10,13 @@ import {
 } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import "../globals.css";
 
 // Latin UI font.
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-// Arabic font (section 4). Used when <html lang="ar">.
+const inter = Inter({ subsets: ["latin"], variable: "--font-latin" });
+// Arabic font (section 4). globals.css decides which of the two comes first.
 const arabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
   weight: ["400", "500", "600", "700"],
@@ -66,6 +67,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <Header />
           <main className="flex-1">{children}</main>
+          <Footer />
           <Toaster />
         </NextIntlClientProvider>
       </body>

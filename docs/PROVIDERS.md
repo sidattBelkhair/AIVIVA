@@ -13,36 +13,36 @@ Pick one block below, paste it into `.env.local`, restart `npm run dev`.
 
 ---
 
-## 1. Groq — free, very fast (good fr/en, weaker Arabic)
-
-Key: https://console.groq.com → API Keys.
-
-```
-LLM_API_KEY=<your Groq key>
-LLM_BASE_URL=https://api.groq.com/openai/v1
-LLM_MODEL=llama-3.3-70b-versatile
-LLM_MODEL_FAST=llama-3.1-8b-instant
-```
-
-- Free tier is **ongoing** (not a time trial); limited by rate limits, no card.
-- Best for development and the fr/en demo. Check current model names at
-  https://console.groq.com/docs/models
-
-## 2. Google Gemini — free, good Arabic & French
+## 1. Google Gemini — recommended for the demo (free key)
 
 Key: https://aistudio.google.com → Get API key.
 
 ```
 LLM_API_KEY=<your Google AI Studio key>
 LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
-LLM_MODEL=gemini-2.5-flash
-LLM_MODEL_FAST=gemini-2.5-flash
+LLM_MODEL=gemini-3.5-flash-lite
+LLM_MODEL_FAST=gemini-3.5-flash-lite
 ```
 
-- Free tier, strong in Arabic and French (good for the real audience).
-- Privacy note: on the free tier Google may use prompts to improve products.
-  We only send course-text excerpts, never personal data — fine for the demo.
-- Verify the current "flash" model name in AI Studio.
+- `gemini-2.5-flash` was shut down on Dec 1, 2026; `gemini-3.5-flash-lite` is
+  the replacement recommended on https://aistudio.google.com/docs/deprecations
+- Check your free quota in AI Studio before sharing the demo link: one exam
+  makes about 5 to 11 requests.
+- Privacy: on a free tier the provider may use prompts to improve its products.
+
+## 2. Groq — very fast
+
+Key: https://console.groq.com → API Keys.
+
+```
+LLM_API_KEY=<your Groq key>
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_MODEL=openai/gpt-oss-120b
+LLM_MODEL_FAST=openai/gpt-oss-20b
+```
+
+- The Llama 3.1 / 3.3 models were retired on Aug 16, 2026. Current list:
+  https://console.groq.com/docs/models
 
 ## 3. Claude (Anthropic) — paid, best Arabic quality, very cheap per use
 
@@ -69,10 +69,4 @@ LLM_MODEL_FAST=claude-haiku-5-5
 
 - `LLM_MODEL` → `/api/plan` and `/api/report` (quality matters).
 - `LLM_MODEL_FAST` → `/api/turn` (speed matters; falls back to `LLM_MODEL` if
-  unset). Wired in Phase 2.
-
-## Recommended path
-
-1. **Now:** Groq (free) for development.
-2. **Before the demo:** switch to Gemini or Claude to check Arabic quality.
-3. **Real production:** Claude Haiku 5.5 — best Arabic for ~$10 per 1000 exams.
+  unset).

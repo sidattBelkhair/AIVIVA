@@ -8,7 +8,8 @@
     "home": "Accueil",
     "history": "Historique",
     "privacy": "Confidentialité",
-    "language": "Langue"
+    "language": "Langue",
+    "backHome": "Retour à l'accueil"
   },
   "home": {
     "tagline": "Entraîne-toi à l'oral avec un examinateur IA.",
@@ -21,8 +22,7 @@
       "step2Body": "L'examinateur pose des questions à la voix et relance quand une réponse est incomplète.",
       "step3Title": "3. Reçois ton rapport",
       "step3Body": "Vois les concepts maîtrisés et faibles, avec les pages exactes à réviser."
-    },
-    "wip": "Installation en cours — l'expérience complète arrive aux prochaines phases."
+    }
   },
   "mode": {
     "ticket": "Examen oral (ticket)",
@@ -59,5 +59,150 @@
     "title": "Connecte-toi pour synchroniser tes sessions",
     "subtitle": "Optionnel. AI Viva fonctionne sans compte — connecte-toi seulement pour sauvegarder ton historique sur tous tes appareils.",
     "error": "Impossible d'envoyer le lien. Réessaie."
+  },
+  "material": {
+    "title": "1. Choisis ton support",
+    "tabSample": "Exemple",
+    "tabPdf": "PDF",
+    "tabText": "Texte",
+    "sampleHint": "Trois cours courts et originaux, prêts à l'emploi.",
+    "pdfLabel": "Choisir un fichier PDF",
+    "pdfHint": "Le fichier est lu dans ton navigateur et n'est jamais envoyé. Seuls des extraits de texte vont à l'IA.",
+    "reading": "Lecture du PDF…",
+    "pdfError": "Impossible de lire ce PDF. Essaie un autre fichier ou colle le texte.",
+    "textLabel": "Colle le texte de ton cours ou mémoire",
+    "textHint": "Les textes longs sont découpés en pages numérotées. Tu peux ajouter tes repères : [p.1], [p.2]…",
+    "textName": "Texte collé",
+    "preview": "Aperçu",
+    "pageCount": "Pages : {count}",
+    "from": "De la page",
+    "to": "À la page",
+    "emptyPage": "(pas de texte)",
+    "warnNoText": "Aucun texte trouvé : ce PDF est sans doute un scan. Colle plutôt le texte.",
+    "warnGarbled": "Le texte semble illisible. Vérifie l'aperçu ; s'il est incorrect, colle plutôt le texte.",
+    "warnTooLong": "Le support est trop long. Seules les pages {from} à {to} sont utilisées.",
+    "warnEmptyRange": "Il n'y a pas de texte dans ces pages."
+  },
+  "settings": {
+    "title": "2. Règle ton examen",
+    "mode": "Type d'examen",
+    "examLang": "Langue de l'examen",
+    "feedbackLang": "Langue du retour",
+    "persona": "Examinateur",
+    "difficulty": "Difficulté",
+    "questionCount": "Questions principales",
+    "prep": "Temps de préparation",
+    "prepOff": "Aucun",
+    "prepMinutes": "{count} min",
+    "more": "Plus d'options"
+  },
+  "difficulty": {
+    "easy": "Facile",
+    "normal": "Normal",
+    "hard": "Difficile"
+  },
+  "ticket": {
+    "preparing": "L'examinateur lit ton support et prépare ton ticket…",
+    "title": "Ton ticket d'examen",
+    "intro": "Lis les questions, prépare tes idées, puis réponds à voix haute sans regarder tes notes.",
+    "concepts": "Notions au programme",
+    "timeLeft": "Temps de préparation restant",
+    "timeUp": "Le temps est écoulé. L'examinateur t'attend.",
+    "ready": "Je suis prêt(e)"
+  },
+  "exam": {
+    "question": "Question {current}/{total}",
+    "followUps": "Relances : {used}/{max}",
+    "examiner": "Examinateur",
+    "speaking": "Parle…",
+    "replay": "Réécouter",
+    "mute": "Couper la voix",
+    "unmute": "Activer la voix",
+    "noVoice": "Ton appareil n'a pas de voix pour cette langue : l'examinateur s'affiche en texte seulement.",
+    "yourAnswer": "Ta réponse",
+    "placeholder": "Appuie sur le micro et parle, ou écris ici…",
+    "micStart": "Répondre à la voix",
+    "micStop": "Arrêter l'enregistrement",
+    "micHint": "Parle clairement ; tu peux corriger le texte avant de l'envoyer.",
+    "micHintArabic": "L'arabe standard et les termes français sont les mieux reconnus.",
+    "micUnsupported": "La dictée ne marche pas dans ce navigateur (essaie Chrome). Tu peux écrire ta réponse.",
+    "micDenied": "Le micro est bloqué. Autorise-le dans ton navigateur, ou écris ta réponse.",
+    "micFailed": "Le micro a cessé de fonctionner. Réessaie ou écris ta réponse.",
+    "transcript": "Échange jusqu'ici",
+    "you": "Toi",
+    "reporting": "L'examen est terminé. Rédaction de ton rapport…",
+    "none": "Aucun examen en cours",
+    "noneBody": "Choisis un cours sur la page d'accueil pour commencer un examen.",
+    "resume": "Reprendre l'examen en cours"
+  },
+  "examiner": {
+    "moveOn": "Merci. Passons à la suite."
+  },
+  "report": {
+    "title": "Ton rapport d'examen",
+    "score": "Note globale",
+    "scoreHigh": "Tu es presque prêt(e). Peaufine les détails ci-dessous.",
+    "scoreMid": "Une bonne base. Travaille les notions partielles et faibles.",
+    "scoreLow": "Tu sais maintenant par où commencer. Révise, puis réessaie.",
+    "concepts": "Maîtrise des notions",
+    "questions": "Question par question",
+    "covered": "Ce que tu as dit",
+    "missing": "Ce qui manquait",
+    "answers": "Tes réponses",
+    "mistakes": "Erreurs et corrections",
+    "youSaid": "Tu as dit",
+    "correction": "Correction",
+    "strengths": "Points forts",
+    "improvements": "À améliorer",
+    "reviewPlan": "Plan de révision",
+    "readPages": "Lire ces pages",
+    "pages": "p. {pages}",
+    "print": "Imprimer / enregistrer en PDF",
+    "notFound": "Ce rapport n'est pas sur cet appareil",
+    "notFoundBody": "Il a peut-être été supprimé, ou créé dans un autre navigateur.",
+    "aiNote": "Rédigé par une IA : elle peut se tromper. Vérifie les points importants dans ton cours."
+  },
+  "history": {
+    "title": "Tes examens",
+    "subtitle": "Tes 10 derniers examens sont gardés dans ce navigateur.",
+    "empty": "Aucun examen terminé",
+    "emptyBody": "Tes rapports apparaîtront ici après ton premier examen."
+  },
+  "data": {
+    "delete": "Supprimer toutes mes données",
+    "confirmTitle": "Tout supprimer ?",
+    "confirmBody": "Tes examens, rapports et textes de cours seront supprimés de ce navigateur, et de ton compte si tu es connecté(e). C'est définitif.",
+    "cancel": "Annuler",
+    "deleted": "Toutes tes données ont été supprimées.",
+    "cloudFailed": "Supprimé de ce navigateur, mais pas de ton compte. Réessaie."
+  },
+  "privacy": {
+    "title": "Confidentialité",
+    "intro": "AI Viva est conçu pour en savoir le moins possible sur toi.",
+    "accountTitle": "Pas besoin de compte",
+    "accountBody": "Tout fonctionne sans connexion. Si tu choisis de te connecter, ton e-mail et tes examens terminés sont stockés dans notre base (Supabase) pour synchroniser tes appareils, et toi seul(e) peux les lire.",
+    "pdfTitle": "Ton PDF reste sur ton appareil",
+    "pdfBody": "Il est lu dans ton navigateur. Des extraits de texte et tes réponses sont envoyés à notre fournisseur d'IA pour créer les questions et le retour. N'y mets pas d'informations privées.",
+    "voiceTitle": "Nous ne stockons jamais l'audio",
+    "voiceBody": "C'est ton navigateur qui transforme la voix en texte. Certains, comme Chrome, envoient l'audio à leur propre service (Google) pour cela. Si tu préfères, écris tes réponses.",
+    "trackingTitle": "Aucun pistage",
+    "trackingBody": "Ni statistiques ni publicité. Les seuls cookies retiennent ta langue et, si tu te connectes, ta session.",
+    "dataTitle": "Tu gardes le contrôle",
+    "dataBody": "Tes examens sont enregistrés dans ce navigateur. Tu peux les supprimer à tout moment."
+  },
+  "errors": {
+    "title": "Un problème est survenu",
+    "retry": "Réessayer",
+    "network": "Pas de connexion au serveur. Vérifie ta connexion et réessaie.",
+    "rate_limited": "Trop de requêtes. Attends un peu et réessaie.",
+    "provider_busy": "Le service d'IA est saturé. Attends une minute et réessaie.",
+    "provider_error": "Le service d'IA n'a pas répondu. Réessaie.",
+    "invalid_output": "L'IA a donné une réponse inutilisable. Réessaie.",
+    "not_configured": "Le service d'IA n'est pas encore configuré sur ce serveur.",
+    "insufficient_material": "Ce support est trop court ou illisible pour un examen. Choisis plus de pages ou un autre texte.",
+    "too_long": "Le texte est trop long. Raccourcis-le.",
+    "invalid_request": "Cette demande n'est pas valide. Reviens en arrière et vérifie tes choix.",
+    "storage": "Ton navigateur refuse d'enregistrer l'examen. Libère de l'espace ou quitte la navigation privée.",
+    "unknown": "Erreur inattendue. Réessaie."
   }
 }
