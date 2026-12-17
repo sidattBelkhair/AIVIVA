@@ -6,8 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Persona } from "@/lib/schemas";
 
-const FACE: Record<Persona, string> = { strict: "🧐", friendly: "😊", technical: "🛠️" };
-
 /** Who is asking, what they said (always as text) and the voice controls. */
 export function ExaminerCard({
   persona,
@@ -31,12 +29,6 @@ export function ExaminerCard({
     <Card className={speaking ? "ring-2 ring-primary" : ""}>
       <CardContent className="space-y-4">
         <div className="flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            className="flex size-12 shrink-0 items-center justify-center rounded-full bg-muted text-2xl"
-          >
-            {FACE[persona]}
-          </span>
           <div className="min-w-0 grow">
             <p className="font-semibold">{t("exam.examiner")}</p>
             <p className="text-muted-foreground">

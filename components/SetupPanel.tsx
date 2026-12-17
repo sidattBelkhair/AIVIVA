@@ -15,7 +15,7 @@ import { ChoiceGroup } from "@/components/ChoiceGroup";
 import { MaterialPreview } from "@/components/MaterialPreview";
 import { Notice } from "@/components/Notice";
 import { SettingsForm } from "@/components/SettingsForm";
-import { DEFAULT_PAGE_COUNT, MAX_MATERIAL_CHARS } from "@/lib/config";
+import { DEFAULT_PAGE_COUNT } from "@/lib/config";
 import {
   extractPdfPages,
   hasNoText,
@@ -31,7 +31,7 @@ type Kind = Session["source"]["kind"];
 const ALL_PAGES = { from: 1, to: DEFAULT_PAGE_COUNT };
 
 /** The start panel of the home page: material + settings + "Start". */
-export function SetupPanel() {
+export function SetupPanel({ maxMaterialChars }: { maxMaterialChars: number }) {
   const t = useTranslations();
   const router = useRouter();
   const locale = Lang.parse(useLocale());
@@ -77,7 +77,7 @@ export function SetupPanel() {
   const { pages } = material;
   // The range selector is only useful for PDFs and long texts.
   const { from, to } = kind === "sample" ? ALL_PAGES : range;
-  const { kept, truncated } = selectPages(pages, from, to, MAX_MATERIAL_CHARS);
+  const { kept, truncated } = selectPages(pages, from, to, maxMaterialChars);
   const canStart = kept.length > 0 && !hasNoText(pages);
 
   function start() {

@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { GraduationCap } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { AuthButton } from "@/components/AuthButton";
@@ -14,10 +13,9 @@ export function Header() {
       <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-2 px-4">
         <Link
           href="/"
-          className="flex items-center gap-2 whitespace-nowrap font-semibold"
+          className="flex items-center gap-2 whitespace-nowrap text-lg font-bold text-primary"
           aria-label={t("brand")}
         >
-          <GraduationCap className="size-5 text-primary" aria-hidden="true" />
           <span>{t("brand")}</span>
         </Link>
 

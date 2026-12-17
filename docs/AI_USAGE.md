@@ -104,3 +104,7 @@ microphone. Real model quality, real voices and real phones are tested by me.
 - Why some Arabic PDFs come out backwards, and how `lib/rtl.ts` fixes them.
 - The prompt-injection guard in `lib/prompts.ts`.
 - The Arabic wording of the sample course and of the interface.
+
+**Follow-up the same day:** removed the decorative icons and emojis, made the
+material limit configurable (needed for the free Groq plan), and extended
+`/api/health` so it checks both the AI provider and the database table.

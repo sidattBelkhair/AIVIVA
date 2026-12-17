@@ -7,6 +7,7 @@ export class LLMError extends Error {
     | "not_configured"
     | "invalid_output"
     | "provider_busy"
+    | "too_long"
     | "provider_error";
   constructor(code: LLMError["code"], message: string) {
     super(message);
@@ -89,6 +90,9 @@ export async function askJSON<T>(
       const status = error instanceof OpenAI.APIError ? error.status : undefined;
       if (status === 429) {
         throw new LLMError("provider_busy", "The provider quota is reached");
+      }
+      if (status === 413) {
+        throw new LLMError("too_long", "The request is too big for this model");
       }
       // 400/422: the provider may not support response_format. Retry without.
       if (useResponseFormat && (status === 400 || status === 422)) {

@@ -21,8 +21,7 @@ export const MAX_TURNS = 20;
 export const MAX_SESSIONS = 10;
 export const DEFAULT_PAGE_COUNT = 30;
 
-/** Browser-side caps. The server enforces its own caps from the env vars. */
-export const MAX_MATERIAL_CHARS = 60000;
+/** Browser-side cap. The server enforces its own cap from the env vars. */
 export const MAX_ANSWER_CHARS = 2000;
 /** /api/turn only receives the pages around the current question. */
 export const MAX_EXCERPT_CHARS = 12000;

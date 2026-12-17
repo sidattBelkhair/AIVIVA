@@ -39,8 +39,12 @@ LLM_API_KEY=<your Groq key>
 LLM_BASE_URL=https://api.groq.com/openai/v1
 LLM_MODEL=openai/gpt-oss-120b
 LLM_MODEL_FAST=openai/gpt-oss-20b
+MAX_MATERIAL_CHARS=12000
 ```
 
+- The free plan allows about 8,000 tokens per minute, so a long PDF must be cut:
+  that is why `MAX_MATERIAL_CHARS` is lower here. Your exact limits:
+  https://console.groq.com/settings/limits
 - The Llama 3.1 / 3.3 models were retired on Aug 16, 2026. Current list:
   https://console.groq.com/docs/models
 

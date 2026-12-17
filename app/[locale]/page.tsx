@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { GraduationCap, Mic, FileText } from "lucide-react";
+import { envNumber } from "@/lib/api-server";
 import { ResumeLink } from "@/components/ResumeLink";
 import { SetupPanel } from "@/components/SetupPanel";
 import {
@@ -20,10 +20,9 @@ export default async function HomePage({
   const t = await getTranslations("home");
 
   const steps = [
-    { icon: FileText, title: t("how.step1Title"), body: t("how.step1Body") },
-    { icon: Mic, title: t("how.step2Title"), body: t("how.step2Body") },
+    { title: t("how.step1Title"), body: t("how.step1Body") },
+    { title: t("how.step2Title"), body: t("how.step2Body") },
     {
-      icon: GraduationCap,
       title: t("how.step3Title"),
       body: t("how.step3Body"),
     },
@@ -44,7 +43,7 @@ export default async function HomePage({
         </p>
         <div className="mt-8">
           <ResumeLink />
-          <SetupPanel />
+          <SetupPanel maxMaterialChars={envNumber("MAX_MATERIAL_CHARS", 60000)} />
         </div>
       </section>
 
@@ -55,11 +54,7 @@ export default async function HomePage({
           {steps.map((step) => (
             <Card key={step.title}>
               <CardHeader>
-                <step.icon
-                  className="size-6 text-primary"
-                  aria-hidden="true"
-                />
-                <CardTitle className="mt-2 text-base">{step.title}</CardTitle>
+                <CardTitle className="text-base">{step.title}</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription dir="auto">{step.body}</CardDescription>
