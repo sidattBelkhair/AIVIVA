@@ -49,6 +49,16 @@ function safeJsonParse(text: string): unknown {
   }
 }
 
+/**
+ * Some models slip Chinese, Japanese or Korean words into Arabic sentences.
+ * The app only writes in ar / fr / en, so this means "ask again", unless the
+ * student's own text contains such characters.
+ */
+export function hasStrayScript(output: string, input: string): boolean {
+  const script = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+  return script.test(output) && !script.test(input);
+}
+
 type ChatMessage = { role: "system" | "user"; content: string };
 
 /**
@@ -105,12 +115,15 @@ export async function askJSON<T>(
 
     const raw = safeJsonParse(extractJsonBlock(content));
     const parsed = schema.safeParse(raw);
-    if (parsed.success) return parsed.data;
+    // Last attempt: a stray character is better than no answer at all.
+    if (parsed.success && (attempt === 1 || !hasStrayScript(content, user))) {
+      return parsed.data;
+    }
     if (attempt === 0) {
       messages.push({
         role: "user",
         content:
-          "Your previous reply was not valid. Return only one JSON object with exactly the requested shape.",
+          "Your previous reply was not valid. Return only one JSON object with exactly the requested shape, written only in the requested languages (no Chinese, Japanese or Korean characters).",
       });
     }
   }

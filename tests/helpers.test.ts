@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { hasStrayScript } from "@/lib/llm";
 import { turnPrompt } from "@/lib/prompts";
 import { allowRequest } from "@/lib/rate-limit";
 import { pickVoice, splitSentences } from "@/lib/speech";
@@ -42,6 +43,14 @@ describe("history", () => {
     const pages = materialForRetry({ ...session, plan }, null);
     expect(pages.map((p) => p.page)).toEqual([1, 2, 3]);
     expect(pages[2].text).toContain("SYN flood");
+  });
+});
+
+describe("model output language", () => {
+  it("detects characters of a language the app never writes", () => {
+    expect(hasStrayScript("فهم عميق لعملية TCP 握手", "cours TCP")).toBe(true);
+    expect(hasStrayScript("فهم عميق للمصافحة TCP (clé)", "cours TCP")).toBe(false);
+    expect(hasStrayScript("握手", "the word 握手")).toBe(false);
   });
 });
 

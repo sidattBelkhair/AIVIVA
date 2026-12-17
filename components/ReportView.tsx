@@ -120,7 +120,7 @@ function ReportView({
                 className={`flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border p-3 ${className}`}
               >
                 <Icon className="size-5 shrink-0" aria-hidden="true" />
-                <span dir="auto" className="min-w-0 grow basis-40 font-medium">
+                <span dir="auto" className="min-w-0 grow basis-40 wrap-anywhere font-medium">
                   {plan.concepts.find((pc) => pc.id === c.conceptId)?.name}
                 </span>
                 <span className="font-semibold">{t(`level.${c.level}`)}</span>

@@ -113,3 +113,5 @@ material limit configurable (needed for the free Groq plan), and extended
 Arabic feedback, and a ticket from an Arabic PDF. They led to three fixes: a
 strict language rule in the prompts, "errors" limited to false statements, and a
 generic question when the model asks a follow-up without a question.
+The model also slipped Chinese characters into Arabic text once: `lib/llm.ts`
+now detects this and asks again.
