@@ -13,7 +13,7 @@ Pick one block below, paste it into `.env.local`, restart `npm run dev`.
 
 ---
 
-## 1. Google Gemini — recommended for the demo (free key)
+## 1. Google Gemini — for longer PDFs (not tested with this app yet)
 
 Key: https://aistudio.google.com → Get API key.
 
@@ -30,7 +30,7 @@ LLM_MODEL_FAST=gemini-3.5-flash-lite
   makes about 5 to 11 requests.
 - Privacy: on a free tier the provider may use prompts to improve its products.
 
-## 2. Groq — very fast
+## 2. Groq — used and tested for the demo
 
 Key: https://console.groq.com → API Keys.
 
@@ -38,13 +38,15 @@ Key: https://console.groq.com → API Keys.
 LLM_API_KEY=<your Groq key>
 LLM_BASE_URL=https://api.groq.com/openai/v1
 LLM_MODEL=openai/gpt-oss-120b
-LLM_MODEL_FAST=openai/gpt-oss-20b
+LLM_MODEL_FAST=openai/gpt-oss-120b
 MAX_MATERIAL_CHARS=12000
 ```
 
 - The free plan allows about 8,000 tokens per minute, so a long PDF must be cut:
   that is why `MAX_MATERIAL_CHARS` is lower here. Your exact limits:
   https://console.groq.com/settings/limits
+- In our tests `gpt-oss-20b` often ignored the feedback language, so the bigger
+  model is used for every route.
 - The Llama 3.1 / 3.3 models were retired on Aug 16, 2026. Current list:
   https://console.groq.com/docs/models
 

@@ -11,6 +11,10 @@ Built for the **Ryze Hacks 2026** hackathon — theme: _AI in Education_.
 
 ![Home page](docs/screenshots/home-en.png)
 
+| Ticket | Question | Report in Arabic for an exam in French |
+|---|---|---|
+| ![Ticket](docs/screenshots/ticket-fr.png) | ![Question](docs/screenshots/question-fr.png) | ![Report](docs/screenshots/report-ar.png) |
+
 ## Inspiration
 
 I am a Mauritanian student in networks, systems and cybersecurity. Around me,
@@ -88,8 +92,8 @@ sonner, next-intl, unpdf, zod, openai (npm client), Web Speech API, Supabase
 (optional accounts), Vitest, Vercel.
 
 **AI model:** any OpenAI-compatible provider, chosen with environment variables
-(see [`docs/PROVIDERS.md`](docs/PROVIDERS.md)). Recommended configuration:
-Google Gemini 3.5 Flash-Lite.
+(see [`docs/PROVIDERS.md`](docs/PROVIDERS.md)). The demo uses OpenAI's open-weight
+`gpt-oss-120b` model, served by Groq.
 
 **AI coding assistant:** Claude Code.
 

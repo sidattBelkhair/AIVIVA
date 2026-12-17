@@ -136,7 +136,8 @@
     "resume": "Reprendre l'examen en cours"
   },
   "examiner": {
-    "moveOn": "Merci. Passons à la suite."
+    "moveOn": "Merci. Passons à la suite.",
+    "elaborate": "Pouvez-vous expliquer cela plus en détail ?"
   },
   "report": {
     "title": "Ton rapport d'examen",

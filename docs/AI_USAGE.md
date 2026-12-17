@@ -108,3 +108,8 @@ microphone. Real model quality, real voices and real phones are tested by me.
 **Follow-up the same day:** removed the decorative icons and emojis, made the
 material limit configurable (needed for the free Groq plan), and extended
 `/api/health` so it checks both the AI provider and the database table.
+
+**Real tests with Groq (`gpt-oss-120b`):** several complete exams in French with
+Arabic feedback, and a ticket from an Arabic PDF. They led to three fixes: a
+strict language rule in the prompts, "errors" limited to false statements, and a
+generic question when the model asks a follow-up without a question.

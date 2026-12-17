@@ -136,7 +136,8 @@
     "resume": "Resume the exam in progress"
   },
   "examiner": {
-    "moveOn": "Thank you. Let's move on."
+    "moveOn": "Thank you. Let's move on.",
+    "elaborate": "Can you explain that in more detail?"
   },
   "report": {
     "title": "Your exam report",

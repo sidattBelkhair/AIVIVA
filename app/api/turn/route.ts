@@ -40,6 +40,11 @@ export function POST(request: Request) {
       const t = await getTranslations({ locale: body.examLang, namespace: "examiner" });
       return { ...cleaned, nextAction, examinerSays: t("moveOn") };
     }
+    // A follow-up must be a question the student can answer.
+    if (wantedMore && !/[?؟]/.test(cleaned.examinerSays)) {
+      const t = await getTranslations({ locale: body.examLang, namespace: "examiner" });
+      return { ...cleaned, nextAction, examinerSays: t("elaborate") };
+    }
     return { ...cleaned, nextAction };
   });
 }
